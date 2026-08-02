@@ -1,0 +1,70 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --bg-morning: linear-gradient(160deg, #ffd5a1 0%, #ffb86b 35%, #ff9d5c 70%, #f08a5d 100%);
+  --bg-afternoon: linear-gradient(160deg, #a0d8ef 0%, #7cc4f0 40%, #4aa8e8 75%, #2f8fd6 100%);
+  --bg-evening: linear-gradient(160deg, #f6a96b 0%, #e0785e 35%, #b8546b 70%, #6e3b6b 100%);
+  --bg-night: linear-gradient(160deg, #0b1e3f 0%, #122a52 40%, #1b3a6b 75%, #234e8c 100%);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.app-bg {
+  background-size: 400% 400%;
+  transition: background 1.5s ease;
+  animation: bgShift 20s ease infinite;
+}
+
+.app-bg-morning {
+  background-image: var(--bg-morning);
+}
+.app-bg-afternoon {
+  background-image: var(--bg-afternoon);
+}
+.app-bg-evening {
+  background-image: var(--bg-evening);
+}
+.app-bg-night {
+  background-image: var(--bg-night);
+}
+
+@keyframes bgShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Darker night background needs lighter text on surrounding chrome. */
+.app-bg-night .text-dark {
+  color: #f1f5f9 !important;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.list-group-item-action:hover {
+  background-color: rgba(13, 110, 253, 0.08);
+}
